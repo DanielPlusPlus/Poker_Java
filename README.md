@@ -1,3 +1,28 @@
 # Poker Java
-<b>PL:</b> To repozytorium zawiera projekt w języku Java stworzony podczas moich studiów na Politechnice Świętokrzyskiej wspólnie z <a href="https://github.com/Kulencjusz">Wiktorią Wójcik</a>. Jest to gra - poker pięciokartowy, napisana z wykorzystaniem biblioteki Swing i narzędzia Maven, a także bazy OracleSQL. Posiada ona możliwość grania multiplayer za pośrednictwem logiki klient-serwer. Projekt zawiera również testy jednostkowe aplikacji w JUnit.<br/> 
-<b>ENG:</b> This repository contains project in Java language that was created during my studies at the Kielce University of Technology together with <a href="https://github.com/Kulencjusz">Wiktoria Wójcik</a>. It is a five-card poker game, written using the Swing library and Maven tools, as well as OracleSQL database. It has the ability to play multiplayer via client-server logic. The project also includes application unit tests in JUnit.<br/>
+
+This repository contains a five-card poker game written in Java with Swing and
+Maven. It uses Oracle SQL for account and chip persistence and provides a local
+two-client TCP multiplayer mode. Unit tests use JUnit.
+
+## Configuration
+
+Copy `.env.example` to `.env`, or run
+`powershell -ExecutionPolicy Bypass -File scripts/generate-env.ps1`, and enter
+the Oracle connection details. The application reads `POKER_DB_URL`,
+`POKER_DB_USERNAME`, and `POKER_DB_PASSWORD` from `.env`. JVM properties and
+process environment variables take precedence over `.env`. The default Oracle
+URL is `jdbc:oracle:thin:@//localhost:1521/xepdb1`.
+
+## Build and test
+
+Run `mvn test` from the `POKER` module for unit tests. Database integration
+tests require a reachable Oracle instance and a user with permission to create
+and drop the application schema; run them with
+`mvn -Poracle-integration test`.
+
+## Multiplayer
+
+Start `server_client.Server`, then start two game clients. The server listens
+on port `12345` by default; override it with
+`-Dpoker.server.port=<port>`. Clients use the same system property and connect
+to `localhost` unless `-Dpoker.server.host=<host>` is supplied.
