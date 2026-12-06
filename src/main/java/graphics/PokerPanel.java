@@ -733,6 +733,7 @@ public class PokerPanel extends JPanel implements ActionListener, MouseListener 
     public long drawSetup() {
         while(true) {
             String input = JOptionPane.showInputDialog(
+                    this, 
                     "YOU START!!!\nEnter bet into the pot:"
             );
             if(input == null) {

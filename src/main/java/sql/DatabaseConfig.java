@@ -12,15 +12,15 @@ public final class DatabaseConfig {
     private DatabaseConfig() {}
 
     public static String url() {
-        return value("Poker_DB_URL", "poker.db.url", DEFAULT_URL);
+        return value("POKER_DB_URL", "poker.db.url", DEFAULT_URL);
     }
 
     public static String username() {
-        return value("Poker_DB_USERNAME", "poker.db.username", "");
+        return value("POKER_DB_USERNAME", "poker.db.username", "");
     }
 
     public static String password() {
-        return value("Poker_DB_PASSWORD", "poker.db.password", "");
+        return value("POKER_DB_PASSWORD", "poker.db.password", "");
     }
 
     private static String value(String environmentName, String propertyName, String defaultValue) {

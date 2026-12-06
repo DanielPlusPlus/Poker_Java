@@ -361,8 +361,9 @@ public class LoginPanel extends JPanel implements ActionListener {
                                        LineUnavailableException,
                                        InterruptedException {
         LoginService service = new LoginService(
-                loginField.getText(),
-                new String(passwordField.getPassword())
+                loginField.getText(), 
+                new String(passwordField.getPassword()), 
+                this
         );
 
         if(service.id != -1) {
@@ -379,15 +380,17 @@ public class LoginPanel extends JPanel implements ActionListener {
 
     private void registerAccount() {
         new RegistrationService(
-                loginField.getText(),
-                new String(passwordField.getPassword())
+                loginField.getText(), 
+                new String(passwordField.getPassword()), 
+                this
         );
     }
 
     private void deleteAccount() {
         new AccountDeletionService(
-                loginField.getText(),
-                new String(passwordField.getPassword())
+                loginField.getText(), 
+                new String(passwordField.getPassword()), 
+                this
         );
     }
 

@@ -11,6 +11,7 @@ import java.io.IOException;
 final class MultiplayerRoundCoordinator {
     private final PokerPanel panel;
     private final BettingDialog bettingDialog;
+    private boolean completedNormally;
 
     MultiplayerRoundCoordinator(PokerPanel panel, BettingDialog bettingDialog) {
         this.panel = panel;
@@ -18,6 +19,7 @@ final class MultiplayerRoundCoordinator {
     }
 
     void connect() throws IOException, ClassNotFoundException {
+        completedNormally = false;
         panel.gameSocket.bet = 0;
         panel.gameSocket.start();
         panel.playerNumber = (String) panel.gameSocket.objectInputStream.readObject();
@@ -43,6 +45,10 @@ final class MultiplayerRoundCoordinator {
             playRespondingPlayer();
         }
         finishSession();
+    }
+
+    boolean completedNormally() {
+        return completedNormally;
     }
 
     private void playOpeningPlayer() throws IOException, ClassNotFoundException {
@@ -276,6 +282,7 @@ final class MultiplayerRoundCoordinator {
             }
         }
         sendCommand("ROUND_COMPLETE");
+        completedNormally = true;
         panel.enabled = false;
         panel.enabled2 = true;
         panel.repaint();
@@ -301,6 +308,7 @@ final class MultiplayerRoundCoordinator {
     }
 
     private void settleFold(int winner) {
+        completedNormally = true;
         panel.running = false;
         panel.isRunning = false;
         boolean won = Integer.parseInt(panel.playerNumber) == winner;

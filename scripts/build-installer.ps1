@@ -58,14 +58,13 @@ New-Item -ItemType Directory -Path $imageDirectory | Out-Null
 
 $jpackageArgs = @(
     "--type", "app-image",
-    "--name", "POKER",
+    "--name", "Poker",
     "--app-version", "1.0.0",
     "--input", $packageInput,
     "--dest", $imageDirectory,
     "--main-jar", "Poker.jar",
     "--main-class", "main.Main",
-    "--icon", "assets\images\icons\icon.ico",
-    "--add-launcher", "PokerSecondPlayer=PokerSecondPlayer.properties"
+    "--icon", "assets\images\icons\icon.ico"
 )
 & $jpackage @jpackageArgs
 if($LASTEXITCODE -ne 0) {
@@ -79,5 +78,5 @@ if(-not $SkipNsis) {
     }
     Write-Output "Installer created at $projectRoot\PokerInstaller.exe"
 } else {
-    Write-Output "Application image created at $imageDirectory\POKER"
+    Write-Output "Application image created at $imageDirectory\Poker"
 }

@@ -2,11 +2,11 @@
 !include "nsDialogs.nsh"
 !include "WinMessages.nsh"
 
-Name "POKER"
+Name "Poker"
 
 OutFile "PokerInstaller.exe"
-InstallDir "$PROGRAMFILES\POKER"
-InstallDirRegKey HKLM "Software\POKER" "InstallDir"
+InstallDir "$PROGRAMFILES\Poker"
+InstallDirRegKey HKLM "Software\Poker" "InstallDir"
 Icon "assets\images\icons\icon.ico"
 UninstallIcon "assets\images\icons\icon.ico"
 RequestExecutionLevel admin
@@ -89,7 +89,7 @@ FunctionEnd
 
 Section "Install"
     SetOutPath "$INSTDIR"
-    File /r "target\jpackage\POKER\*"
+    File /r "target\jpackage\Poker\*"
 
     StrCmp $KeepExistingConfig "1" config_complete
     CreateDirectory "$INSTDIR\app"
@@ -109,27 +109,25 @@ config_write_failed:
 config_complete:
     StrCpy $DatabasePassword ""
 
-    WriteRegStr HKLM "Software\POKER" "InstallDir" "$INSTDIR"
+    WriteRegStr HKLM "Software\Poker" "InstallDir" "$INSTDIR"
     WriteUninstaller "$INSTDIR\Uninstall.exe"
 
-    CreateDirectory "$SMPROGRAMS\POKER"
-    CreateShortCut "$SMPROGRAMS\POKER\POKER.lnk" "$INSTDIR\POKER.exe" "" "$INSTDIR\app\assets\images\icons\icon.ico" 0 SW_SHOWNORMAL "" "$INSTDIR\app"
-    CreateShortCut "$SMPROGRAMS\POKER\PokerSecondPlayer.lnk" "$INSTDIR\PokerSecondPlayer.exe" "" "$INSTDIR\app\assets\images\icons\icon.ico" 0 SW_SHOWNORMAL "" "$INSTDIR\app"
-    CreateShortCut "$SMPROGRAMS\POKER\Uninstall POKER.lnk" "$INSTDIR\Uninstall.exe"
-    CreateShortCut "$DESKTOP\POKER.lnk" "$INSTDIR\POKER.exe" "" "$INSTDIR\app\assets\images\icons\icon.ico" 0 SW_SHOWNORMAL "" "$INSTDIR\app"
+    CreateDirectory "$SMPROGRAMS\Poker"
+    CreateShortCut "$SMPROGRAMS\Poker\Poker.lnk" "$INSTDIR\Poker.exe" "" "$INSTDIR\app\assets\images\icons\icon.ico" 0 SW_SHOWNORMAL "" "$INSTDIR\app"
+    CreateShortCut "$SMPROGRAMS\Poker\Uninstall Poker.lnk" "$INSTDIR\Uninstall.exe"
+    CreateShortCut "$DESKTOP\Poker.lnk" "$INSTDIR\Poker.exe" "" "$INSTDIR\app\assets\images\icons\icon.ico" 0 SW_SHOWNORMAL "" "$INSTDIR\app"
 
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\POKER" "DisplayName" "POKER"
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\POKER" "UninstallString" "$INSTDIR\Uninstall.exe"
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\POKER" "DisplayIcon" "$INSTDIR\app\assets\images\icons\icon.ico"
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Poker" "DisplayName" "Poker"
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Poker" "UninstallString" "$INSTDIR\Uninstall.exe"
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Poker" "DisplayIcon" "$INSTDIR\app\assets\images\icons\icon.ico"
 SectionEnd
 
 Section "Uninstall"
-    Delete "$SMPROGRAMS\POKER\POKER.lnk"
-    Delete "$SMPROGRAMS\POKER\PokerSecondPlayer.lnk"
-    Delete "$SMPROGRAMS\POKER\Uninstall POKER.lnk"
-    RMDir "$SMPROGRAMS\POKER"
-    Delete "$DESKTOP\POKER.lnk"
+    Delete "$SMPROGRAMS\Poker\Poker.lnk"
+    Delete "$SMPROGRAMS\Poker\Uninstall Poker.lnk"
+    RMDir "$SMPROGRAMS\Poker"
+    Delete "$DESKTOP\Poker.lnk"
     RMDir /r "$INSTDIR"
-    DeleteRegKey HKLM "Software\POKER"
-    DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\POKER"
+    DeleteRegKey HKLM "Software\Poker"
+    DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Poker"
 SectionEnd

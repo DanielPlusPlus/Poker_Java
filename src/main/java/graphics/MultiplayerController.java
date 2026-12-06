@@ -8,6 +8,7 @@ import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.io.EOFException;
 import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -129,22 +130,33 @@ final class MultiplayerController {
                 panel.repaint();
             });
             coordinator.play();
-        } catch(IOException | ClassNotFoundException exception) {
-            roundStarted = false;
-            LOGGER.log(Level.SEVERE, "Multiplayer connection failed.", exception);
-            JOptionPane.showMessageDialog(
-                    panel,
-                    "Multiplayer connection failed: "
-                            + (exception.getMessage() == null
-                                    ? exception.getClass().getSimpleName()
-                                    : exception.getMessage()),
-                    "Multiplayer error",
-                    JOptionPane.ERROR_MESSAGE
-            );
+        } catch(EOFException exception) {
             panel.gameSocket.end();
+            if(coordinator.completedNormally()) {
+                LOGGER.log(Level.FINE, "Multiplayer connection closed after the round completed.", exception);
+            }
+            else {
+                showConnectionError(exception);
+            }
+        } catch(IOException | ClassNotFoundException exception) {
+            panel.gameSocket.end();
+            showConnectionError(exception);
         } finally {
             roundStarted = false;
             panel.newGame = false;
         }
+    }
+
+    private void showConnectionError(Exception exception) {
+        LOGGER.log(Level.SEVERE, "Multiplayer connection failed.", exception);
+        JOptionPane.showMessageDialog(
+                panel,
+                "Multiplayer connection failed: "
+                        + (exception.getMessage() == null
+                                ? exception.getClass().getSimpleName()
+                                : exception.getMessage()),
+                "Multiplayer error",
+                JOptionPane.ERROR_MESSAGE
+        );
     }
 }
