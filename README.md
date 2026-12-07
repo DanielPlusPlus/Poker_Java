@@ -75,7 +75,7 @@ an IDE, use `main.Main` as the entry point and include the Maven dependencies
 on the classpath.
 
 The default test run executes 76 tests. The 14 Oracle integration tests are
-excluded from it, bringing the total to 90. They require a reachable Oracle
+excluded from it. They require a reachable Oracle
 instance and can create or drop the `users` table. Run them only against a
 disposable test schema:
 
@@ -200,8 +200,8 @@ ustaw `main.Main` jako klasę startową i uwzględnij zależności Maven na
 classpathie.
 
 Domyślne uruchomienie obejmuje 76 testów. Dodatkowe 14 testów integracyjnych
-Oracle jest wyłączonych z domyślnego zestawu, co daje łącznie 90 testów.
-Wymagają dostępnej bazy Oracle i mogą tworzyć lub usuwać tabelę `users`.
+Oracle jest wyłączonych z domyślnego zestawu.
+Wymagają one dostępnej bazy Oracle i mogą tworzyć lub usuwać tabelę `users`.
 Uruchamiaj je wyłącznie na tymczasowym schemacie testowym:
 
 ```powershell
