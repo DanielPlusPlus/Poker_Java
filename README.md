@@ -113,17 +113,17 @@ property. The server host defaults to `localhost` and can be changed with
 ```text
 .
 ├── assets/
-│   ├── images/                  # graphics
-│   └── music/                   # audio
-├── screenshots/                 # screenshots
-├── scripts/                     # PowerShell build and configuration helpers
+│   ├── images/          # graphics
+│   └── music/           # audio
+├── screenshots/         # screenshots
+├── scripts/             # PowerShell build and configuration helpers
 ├── src/
-│   ├── main/java/               # application source
-│   └── test/java/               # unit and database integration tests
-├── .env.example                 # sample Oracle connection configuration
-├── Poker.nsi                    # NSIS installer script
-├── pom.xml                      # Maven build and test configuration
-└── README.md                    # this file
+│   ├── main/java/       # application source
+│   └── test/java/       # unit and database integration tests
+├── .env.example         # sample Oracle connection configuration
+├── Poker.nsi            # NSIS installer script
+├── pom.xml              # Maven build and test configuration
+└── README.md            # this file
 ```
 
 ## PL
@@ -238,15 +238,15 @@ właściwością `poker.server.host`.
 ```text
 .
 ├── assets/
-│   ├── images/                  # zasoby graficzne
-│   └── music/                   # zasoby dźwiękowe
-├── screenshots/                 # zrzuty ekranu
-├── scripts/                     # skrypty PowerShell do budowania i konfiguracji
+│   ├── images/          # zasoby graficzne
+│   └── music/           # zasoby dźwiękowe
+├── screenshots/         # zrzuty ekranu
+├── scripts/             # skrypty PowerShell do budowania i konfiguracji
 ├── src/
-│   ├── main/java/               # kod aplikacji
-│   └── test/java/               # testy jednostkowe i integracyjne bazy danych
-├── .env.example                 # przykładowa konfiguracja połączenia z Oracle
-├── Poker.nsi                    # skrypt instalatora NSIS
-├── pom.xml                      # konfiguracja Maven, kompilacji i testów
-└── README.md                    # ten plik
+│   ├── main/java/       # kod aplikacji
+│   └── test/java/       # testy jednostkowe i integracyjne bazy danych
+├── .env.example         # przykładowa konfiguracja połączenia z Oracle
+├── Poker.nsi            # skrypt instalatora NSIS
+├── pom.xml              # konfiguracja Maven, kompilacji i testów
+└── README.md            # ten plik
 ```
