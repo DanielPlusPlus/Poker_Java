@@ -2,15 +2,29 @@ param(
     [switch]$SkipNsis
 )
 
-$ErrorActionPreference = "Stop"
 $projectRoot = Split-Path -Parent $PSScriptRoot
+$mavenFallbackPath = "D:\Programy\IntelliJ\plugins\maven\lib\maven3\bin\mvn.cmd"
+$javaHomeFallbackPath = "C:\Users\PC\.jdks\openjdk-21.0.2"
+$nsisSearchPaths = @(
+    "D:\Programy\NSIS\makensis.exe",
+    "C:\Program Files (x86)\NSIS\makensis.exe",
+    "C:\Program Files\NSIS\makensis.exe"
+)
+$packageInput = Join-Path $projectRoot "target\package-input"
+$jarPath = Join-Path $projectRoot "target\Poker.jar"
+$assetsPath = Join-Path $projectRoot "assets"
+$imageDirectory = Join-Path $projectRoot "target\jpackage"
+$iconPath = Join-Path $projectRoot "assets\images\icons\icon.ico"
+$installerScriptPath = Join-Path $projectRoot "Poker.nsi"
+$installerOutputPath = Join-Path $projectRoot "PokerInstaller.exe"
+
+$ErrorActionPreference = "Stop"
 Set-Location $projectRoot
 
 $maven = Get-Command mvn.cmd -ErrorAction SilentlyContinue
 if($null -eq $maven) {
-    $knownMaven = "D:\Programy\IntelliJ\plugins\maven\lib\maven3\bin\mvn.cmd"
-    if(Test-Path $knownMaven) {
-        $mavenPath = $knownMaven
+    if(Test-Path $mavenFallbackPath) {
+        $mavenPath = $mavenFallbackPath
     } else {
         throw "Maven was not found. Install Maven or add mvn.cmd to PATH."
     }
@@ -20,7 +34,7 @@ if($null -eq $maven) {
 
 $javaHome = $env:JAVA_HOME
 if([string]::IsNullOrWhiteSpace($javaHome) -or -not (Test-Path (Join-Path $javaHome "bin\jpackage.exe"))) {
-    $javaHome = "C:\Users\PC\.jdks\openjdk-21.0.2"
+    $javaHome = $javaHomeFallbackPath
 }
 $jpackage = Join-Path $javaHome "bin\jpackage.exe"
 if(-not (Test-Path $jpackage)) {
@@ -29,11 +43,7 @@ if(-not (Test-Path $jpackage)) {
 
 $nsis = Get-Command makensis.exe -ErrorAction SilentlyContinue
 if($null -eq $nsis -and -not $SkipNsis) {
-    $nsisExe = @(
-        "D:\Programy\NSIS\makensis.exe",
-        "C:\Program Files (x86)\NSIS\makensis.exe",
-        "C:\Program Files\NSIS\makensis.exe"
-    ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+    $nsisExe = $nsisSearchPaths | Where-Object { Test-Path $_ } | Select-Object -First 1
     if($null -eq $nsisExe) {
         throw "NSIS was not found. Install NSIS or run this script with -SkipNsis to build only the application image."
     }
@@ -41,16 +51,14 @@ if($null -eq $nsis -and -not $SkipNsis) {
     $nsisExe = $nsis.Source
 }
 
-& $mavenPath clean package dependency:copy-dependencies "-DincludeScope=runtime" "-DoutputDirectory=target/package-input"
+& $mavenPath clean package dependency:copy-dependencies "-DincludeScope=runtime" "-DoutputDirectory=$packageInput"
 if($LASTEXITCODE -ne 0) {
     throw "Maven build failed with exit code $LASTEXITCODE."
 }
 
-$packageInput = Join-Path $projectRoot "target\package-input"
-Copy-Item "target\Poker.jar" $packageInput -Force
-Copy-Item "assets" (Join-Path $packageInput "assets") -Recurse -Force
+Copy-Item $jarPath $packageInput -Force
+Copy-Item $assetsPath (Join-Path $packageInput "assets") -Recurse -Force
 
-$imageDirectory = Join-Path $projectRoot "target\jpackage"
 if(Test-Path $imageDirectory) {
     Remove-Item -LiteralPath $imageDirectory -Recurse -Force
 }
@@ -64,7 +72,7 @@ $jpackageArgs = @(
     "--dest", $imageDirectory,
     "--main-jar", "Poker.jar",
     "--main-class", "main.Main",
-    "--icon", "assets\images\icons\icon.ico"
+    "--icon", $iconPath
 )
 & $jpackage @jpackageArgs
 if($LASTEXITCODE -ne 0) {
@@ -72,11 +80,11 @@ if($LASTEXITCODE -ne 0) {
 }
 
 if(-not $SkipNsis) {
-    & $nsisExe "Poker.nsi"
+    & $nsisExe $installerScriptPath
     if($LASTEXITCODE -ne 0) {
         throw "NSIS failed with exit code $LASTEXITCODE."
     }
-    Write-Output "Installer created at $projectRoot\PokerInstaller.exe"
+    Write-Output "Installer created at $installerOutputPath"
 } else {
     Write-Output "Application image created at $imageDirectory\Poker"
 }

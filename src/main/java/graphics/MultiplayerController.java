@@ -64,7 +64,7 @@ final class MultiplayerController {
         }
         g.drawImage(table, 0, 0, null);
         drawSeat(g, Color.magenta, panel.gameSocket.opponent == null ? "Opponent" : panel.gameSocket.opponent.name,
-                height / 8);
+                panel.scale(50));
         drawSeat(g, Color.blue, panel.gameSocket.player == null ? "Player" : panel.gameSocket.player.name,
                 height - panel.scale(150));
         g.setFont(new Font("Algerian", Font.PLAIN, panel.scale(40)));

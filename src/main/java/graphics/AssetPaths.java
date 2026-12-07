@@ -16,7 +16,7 @@ final class AssetPaths {
     static final String MUSIC_ON = asset("images/icons/music_on.png");
     static final String MUSIC_OFF = asset("images/icons/music_off.png");
     static final String TITLE = asset("images/texts/title.png");
-    static final String WIN_TEXT = asset("images/texts/winText2.png");
+    static final String WIN_TEXT = asset("images/texts/winText.png");
     static final String CARD_BACK = asset("images/cards/cards_back.png");
     static final String FIREWORKS = asset("images/effects/fireworks.gif");
     static final String MENU_MUSIC = asset("music/menu_music.wav");
