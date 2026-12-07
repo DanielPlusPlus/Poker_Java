@@ -23,12 +23,12 @@ second year of studies at Kielce University of Technology.
 
 ### Screenshots
 
-![Login menu](screenshots/login_menu_screen.png)<br/>
-![Login](screenshots/login_screen.png)<br/>
-![Game menu](screenshots/game_menu_screen.png)<br/>
-![Singleplayer](screenshots/singleplayer_screen.png)<br/>
-![Leaderboard](screenshots/leaderboard_screen.png)<br/>
-![Multiplayer](screenshots/multiplayer_screen.png)
+![Login menu](screenshots/login_menu_screen.png?)<br/>
+![Login](screenshots/login_screen.png?)<br/>
+![Game menu](screenshots/game_menu_screen.png?)<br/>
+![Singleplayer](screenshots/singleplayer_screen.png?)<br/>
+![Leaderboard](screenshots/leaderboard_screen.png?)<br/>
+![Multiplayer](screenshots/multiplayer_screen.png?)
 
 ### Technologies
 
@@ -149,12 +149,12 @@ został stworzony na drugim roku studiów na Politechnice Świętokrzyskiej.
 
 ### Screeny
 
-![Menu logowania](screenshots/login_menu_screen.png)<br/>
-![Logowanie](screenshots/login_screen.png)<br/>
-![Menu gry](screenshots/game_menu_screen.png)<br/>
-![Tryb jednoosobowy](screenshots/singleplayer_screen.png)<br/>
-![Tablica wyników](screenshots/leaderboard_screen.png)<br/>
-![Tryb wieloosobowy](screenshots/multiplayer_screen.png)
+![Menu logowania](screenshots/login_menu_screen.png?)<br/>
+![Logowanie](screenshots/login_screen.png?)<br/>
+![Menu gry](screenshots/game_menu_screen.png?)<br/>
+![Tryb jednoosobowy](screenshots/singleplayer_screen.png?)<br/>
+![Tablica wyników](screenshots/leaderboard_screen.png?)<br/>
+![Tryb wieloosobowy](screenshots/multiplayer_screen.png?)
 
 ### Technologie
 
